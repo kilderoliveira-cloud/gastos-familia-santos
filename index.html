@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#075985">
+  <title>Gastos em Santos</title>
+  <meta name="description" content="Painel familiar de despesas da estadia em Santos">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="income.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="topbar">
+      <div class="brand"><span class="brandmark">≈</span><div><strong>Estadia em Santos</strong><small>06 jan — 12 jun de 2027</small></div></div>
+      <button class="icon-btn" id="themeBtn" aria-label="Alternar contraste">◐</button>
+    </div>
+    <div class="hero-copy"><p class="eyebrow">CONTROLE FINANCEIRO FAMILIAR</p><h1>Mais clareza para viver<br><em>cada dia em Santos.</em></h1><p>Despesas, orçamento e decisões em um só lugar.</p></div>
+    <div class="primary-actions">
+      <button class="btn btn-coral" data-open="quickModal">＋ Lançamento rápido</button>
+      <button class="btn btn-light" data-open="fullModal">＋ Adicionar despesa completa</button>
+      <button class="btn btn-mic" id="audioBtn">🎙 Registrar por áudio</button>
+      <button class="btn btn-income" data-open="incomeModal">＋ Adicionar receita</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="toolbar card">
+      <div><span class="muted">VISUALIZAÇÃO</span><div class="segmented"><button class="active" data-range="all">Toda estadia</button><button data-range="month">Mês</button></div></div>
+      <label>Mês selecionado<select id="monthSelect"></select></label>
+      <button class="btn btn-outline" id="filterToggle">☷ Filtros <span id="filterCount" class="badge hidden">0</span></button>
+    </section>
+
+    <section class="kpis" id="kpis"></section>
+
+    <section class="budget-card card">
+      <div class="section-head"><div><span class="eyebrow blue">ORÇAMENTO DA ESTADIA</span><h2>Seu ritmo financeiro</h2></div><button class="btn btn-outline" data-open="budgetModal">⚙ Definir limites</button></div>
+      <div id="budgetOverview"></div>
+      <div id="alerts"></div>
+    </section>
+
+    <section class="income-card card">
+      <div class="section-head"><div><span class="eyebrow green">AJUDA DE CUSTO</span><h2>Receitas recebidas no período</h2><p class="muted">Adicional provisório e auxílio alimentação.</p></div><button class="btn btn-income" data-open="incomeModal">＋ Adicionar receita</button></div>
+      <div id="incomeSummary" class="income-summary"></div>
+      <div class="table-wrap"><table class="income-table"><thead><tr><th>Data</th><th>Tipo de receita</th><th>Observação</th><th class="right">Valor recebido</th><th>Ações</th></tr></thead><tbody id="incomeRows"></tbody></table></div>
+      <div id="incomeEmpty" class="empty hidden"><h3>Nenhuma receita cadastrada</h3><p>Registre os valores recebidos para acompanhar o saldo real da estadia.</p></div>
+    </section>
+
+    <section class="charts-grid">
+      <article class="card"><div class="section-head"><div><span class="eyebrow blue">DISTRIBUIÇÃO</span><h2>Gastos por categoria</h2></div></div><div class="donut-wrap"><div class="donut" id="donut"><div><strong id="donutTotal">R$ 0</strong><small>Total</small></div></div><div class="legend" id="categoryLegend"></div></div></article>
+      <article class="card"><span class="eyebrow blue">COMPARATIVO</span><h2>Gastos mensais</h2><div class="bar-chart" id="barChart"></div></article>
+      <article class="card wide"><span class="eyebrow blue">EVOLUÇÃO</span><h2>Despesas ao longo do tempo</h2><div id="lineChart" class="line-chart"></div></article>
+    </section>
+
+    <section class="months card"><div class="section-head"><div><span class="eyebrow blue">RESUMOS MENSAIS</span><h2>Janeiro a junho de 2027</h2></div></div><div class="month-tabs" id="monthTabs"></div><div id="monthSummary"></div></section>
+
+    <section class="history card">
+      <div class="section-head"><div><span class="eyebrow blue">HISTÓRICO</span><h2>Despesas cadastradas</h2><p id="historyCount" class="muted"></p></div><div class="history-actions"><button class="btn btn-outline" id="exportBtn">↓ CSV / Excel</button><button class="btn btn-outline" id="pdfBtn">▣ Relatório PDF</button></div></div>
+      <div id="filters" class="filters hidden">
+        <label>De<input type="date" id="filterStart"></label><label>Até<input type="date" id="filterEnd"></label><label>Categoria<select id="filterCategory"></select></label><label>Pagamento<select id="filterPayment"><option value="">Todos</option></select></label><label>Origem<select id="filterOrigin"><option value="">Todas</option><option value="Rápido">Rápido</option><option value="Completo">Completo</option><option value="Áudio">Áudio</option></select></label><label>Valor mín.<input type="number" id="filterMin" min="0" step="0.01"></label><label>Valor máx.<input type="number" id="filterMax" min="0" step="0.01"></label><label class="search">Pesquisar<input id="filterSearch" placeholder="Descrição..."></label><button class="btn btn-ghost" id="clearFilters">Limpar filtros</button>
+      </div>
+      <div class="table-wrap"><table><thead><tr><th>Data</th><th>Descrição</th><th>Categoria</th><th>Pagamento</th><th>Origem</th><th class="right">Valor</th><th>Ações</th></tr></thead><tbody id="expenseRows"></tbody></table></div>
+      <div id="emptyState" class="empty hidden"><span>≈</span><h3>Nenhuma despesa encontrada</h3><p>Altere os filtros ou registre um novo gasto.</p></div>
+    </section>
+
+    <section class="tools card"><div><span class="eyebrow blue">DADOS E SEGURANÇA</span><h2>Seus dados, sob seu controle</h2><p class="muted">Salvamento automático neste navegador. O áudio original nunca é armazenado.</p></div><div class="tool-actions"><button class="btn btn-outline" id="backupBtn">↓ Criar backup</button><label class="btn btn-outline">↑ Restaurar backup<input type="file" id="restoreInput" accept="application/json" hidden></label><button class="btn btn-ghost danger" id="clearDemoBtn">Limpar dados de exemplo</button></div></section>
+  </main>
+
+  <footer><strong>≈ Estadia em Santos</strong><span>Dados salvos localmente neste dispositivo.</span></footer>
+
+  <div class="modal" id="quickModal" aria-hidden="true"><div class="modal-box"><button class="close" data-close>×</button><span class="eyebrow blue">NOVO REGISTRO</span><h2>Lançamento rápido</h2><p class="muted">Somente o essencial. Você pode completar depois.</p><form id="quickForm"><label>Valor da despesa (R$)<input name="value" type="number" min="0.01" step="0.01" required placeholder="0,00"></label><div class="form-grid"><label>Data<input name="date" type="date" required></label><label>Categoria<select name="category" required></select></label></div><p class="form-error"></p><button class="btn btn-coral full" type="submit">Salvar despesa</button></form></div></div>
+  <div class="modal" id="fullModal" aria-hidden="true"><div class="modal-box"><button class="close" data-close>×</button><span class="eyebrow blue">NOVO REGISTRO</span><h2 id="fullTitle">Despesa completa</h2><form id="fullForm"><input name="id" type="hidden"><div class="form-grid"><label>Data<input name="date" type="date" required></label><label>Valor pago (R$)<input name="value" type="number" min="0.01" step="0.01" required></label></div><label>Descrição<input name="description" maxlength="100" placeholder="Ex.: Supermercado"></label><div class="form-grid"><label>Categoria<select name="category" required></select></label><label>Forma de pagamento<select name="payment"><option value="">Não informado</option></select></label></div><label>Observações (opcional)<textarea name="notes" rows="3"></textarea></label><p class="form-error"></p><button class="btn btn-coral full" type="submit">Salvar despesa</button></form></div></div>
+  <div class="modal" id="audioModal" aria-hidden="true"><div class="modal-box"><button class="close" data-close>×</button><span class="eyebrow blue">REGISTRO POR VOZ</span><h2>Fale sua despesa</h2><div id="audioStatus" class="audio-status"><span class="pulse">🎙</span><p>Toque para começar. O navegador solicitará acesso ao microfone.</p><button class="btn btn-mic" id="startListening">Começar a ouvir</button></div><div id="transcriptBox" class="transcript hidden"><small>TRANSCRIÇÃO</small><p id="transcript"></p></div><form id="audioForm" class="hidden"><div class="form-grid"><label>Valor (R$)<input name="value" type="number" min="0.01" step="0.01" required></label><label>Data<input name="date" type="date" required></label></div><label>Descrição<input name="description"></label><label>Categoria<select name="category" required></select></label><p class="form-error"></p><button class="btn btn-coral full" type="submit">Confirmar e salvar</button></form></div></div>
+  <div class="modal" id="budgetModal" aria-hidden="true"><div class="modal-box large"><button class="close" data-close>×</button><span class="eyebrow blue">PLANEJAMENTO</span><h2>Definir orçamento</h2><form id="budgetForm"><div class="form-grid"><label>Orçamento de toda a estadia<input name="total" type="number" min="0" step="0.01"></label><label>Limite mensal padrão<input name="monthly" type="number" min="0" step="0.01"></label></div><h3>Limites por categoria</h3><div id="categoryLimits" class="limit-grid"></div><button class="btn btn-coral full" type="submit">Salvar limites</button></form><hr><div class="section-head"><h3>Gerenciar categorias</h3><button class="btn btn-outline" id="addCategory">＋ Nova categoria</button></div><div id="categoryManager"></div></div></div>
+  <div class="modal" id="incomeModal" aria-hidden="true"><div class="modal-box"><button class="close" data-close>×</button><span class="eyebrow green">AJUDA DE CUSTO</span><h2 id="incomeTitle">Adicionar receita recebida</h2><p class="muted">Registre separadamente cada valor recebido durante a estadia.</p><form id="incomeForm"><input name="id" type="hidden"><div class="form-grid"><label>Data do recebimento<input name="date" type="date" required></label><label>Valor recebido (R$)<input name="value" type="number" min="0.01" step="0.01" required placeholder="0,00"></label></div><label>Tipo de receita<select name="type" required><option value="Adicional provisório">Adicional provisório</option><option value="Auxílio alimentação">Auxílio alimentação</option></select></label><label>Observação (opcional)<textarea name="notes" rows="3" placeholder="Ex.: Referente ao mês de fevereiro"></textarea></label><p class="form-error"></p><button class="btn btn-income full" type="submit">Salvar receita</button></form></div></div>
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+  <script src="income.js"></script>
+</body>
+</html>

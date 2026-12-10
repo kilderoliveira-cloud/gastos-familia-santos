@@ -1,0 +1,10 @@
+.btn-income{background:#287a5e;color:white;box-shadow:0 8px 22px rgba(40,122,94,.2)}
+.eyebrow.green{color:#287a5e}
+.income-card{margin:18px 0}
+.income-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
+.income-stat{padding:16px;border-radius:13px;background:#eff8f3;border:1px solid #d5eadf}
+.income-stat small{display:block;color:var(--muted);font-weight:700}
+.income-stat strong{display:block;font-family:Georgia,serif;font-size:1.5rem;margin-top:5px;color:#205f4a}
+.income-table .amount{color:#287a5e}
+.dark .income-stat{background:#173d35;border-color:#285c4d}.dark .income-stat strong{color:#9bd9bd}
+@media(max-width:560px){.income-summary{grid-template-columns:1fr}.income-card .section-head .btn{width:100%}}
