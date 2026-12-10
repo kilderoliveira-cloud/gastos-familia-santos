@@ -10,7 +10,7 @@ function renderIncomes(){
   const food=incomeTotal('Auxílio alimentação');
   $('#incomeSummary').innerHTML=`<article class="income-stat"><small>Total recebido</small><strong>${money(total)}</strong></article><article class="income-stat"><small>Adicional provisório</small><strong>${money(provisional)}</strong></article><article class="income-stat"><small>Auxílio alimentação</small><strong>${money(food)}</strong></article>`;
   const rows=[...state.incomes].sort((a,b)=>b.date.localeCompare(a.date));
-  $('#incomeRows').innerHTML=rows.map(i=>`<tr class="${inStay(i.date)?'':'out-range'}" title="${inStay(i.date)?'':'Fora do período da estadia'}"><td>${dateBR(i.date)}${inStay(i.date)?'':' ⚠'}</td><td><span class="pill">${escapeHtml(i.type)}</span></td><td>${escapeHtml(i.notes)||'<span class="muted">—</span>'}</td><td class="amount">${money(i.value)}</td><td><div class="row-actions"><button data-edit-income="${i.id}" aria-label="Editar receita">✎</button><button data-delete-income="${i.id}" aria-label="Excluir receita">⌫</button></div></td></tr>`).join('');
+  $('#incomeRows').innerHTML=rows.map(i=>`<tr class="${inStay(i.date)?'':'out-range'}" title="${inStay(i.date)?'':'Fora do período da estadia'}"><td>${dateBR(i.date)}${inStay(i.date)?'':' ⚠'}</td><td><span class="pill">${escapeHtml(i.type)}</span></td><td>${escapeHtml(i.notes)||'<span class="muted">—</span>'}</td><td class="amount">${money(i.value)}</td><td><div class="row-actions"><button type="button" class="action-edit" data-edit-income="${i.id}" aria-label="Editar receita">✎ <span>Editar</span></button><button type="button" class="action-delete" data-delete-income="${i.id}" aria-label="Excluir receita">⌫ <span>Excluir</span></button></div></td></tr>`).join('');
   $('#incomeEmpty').classList.toggle('hidden',rows.length>0);
   $$('[data-edit-income]').forEach(b=>b.onclick=()=>editIncome(b.dataset.editIncome));
   $$('[data-delete-income]').forEach(b=>b.onclick=()=>deleteIncome(b.dataset.deleteIncome));
@@ -19,18 +19,19 @@ function renderIncomes(){
 }
 
 function editIncome(id){
-  const item=state.incomes.find(i=>i.id===id),form=$('#incomeForm');
-  if(!item)return;
+  const item=state.incomes.find(i=>String(i.id)===String(id)),form=$('#incomeForm');
+  if(!item)return toast('Não foi possível localizar esta receita.');
+  form.reset();form.querySelector('.form-error').textContent='';
   $('#incomeTitle').textContent='Editar receita recebida';
   form.elements.id.value=item.id;form.elements.date.value=item.date;form.elements.value.value=item.value;form.elements.type.value=item.type;form.elements.notes.value=item.notes||'';
   openModal('incomeModal');
 }
 
 function deleteIncome(id){
-  const item=state.incomes.find(i=>i.id===id);
-  if(item&&confirm(`Excluir a receita “${item.type}” de ${money(item.value)}?`)){
-    state.incomes=state.incomes.filter(i=>i.id!==id);save();toast('Receita excluída.');
-  }
+  const item=state.incomes.find(i=>String(i.id)===String(id));
+  if(!item)return toast('Não foi possível localizar esta receita.');
+  if(!confirm(`Tem certeza que deseja excluir a receita “${item.type}” no valor de ${money(item.value)}?\n\nEsta ação não poderá ser desfeita.`))return;
+  state.incomes=state.incomes.filter(i=>String(i.id)!==String(id));save();toast('Receita excluída com sucesso.');
 }
 
 const baseRenderAll=renderAll;
@@ -38,7 +39,7 @@ renderAll=function(){baseRenderAll();renderIncomes()};
 
 $$('[data-open="incomeModal"]').forEach(button=>button.addEventListener('click',()=>{
   const form=$('#incomeForm');
-  if(!form.elements.id.value){form.elements.date.value=todayLocal();$('#incomeTitle').textContent='Adicionar receita recebida'}
+  form.reset();form.elements.id.value='';form.querySelector('.form-error').textContent='';form.elements.date.value=todayLocal();$('#incomeTitle').textContent='Adicionar receita recebida';
 }));
 
 $('#incomeForm').onsubmit=event=>{

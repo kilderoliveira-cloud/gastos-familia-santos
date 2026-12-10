@@ -1,0 +1,33 @@
+.row-actions {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.row-actions button {
+  border: 1px solid var(--line);
+  background: #f1f5f5;
+  color: var(--ocean);
+  border-radius: 8px;
+  padding: 8px 10px;
+  cursor: pointer;
+  font-size: .82rem;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.row-actions button:hover {
+  filter: brightness(.97);
+}
+
+.row-actions .action-delete {
+  background: #fff2f0;
+  color: #b42318;
+  border-color: #ffd4cf;
+}
+
+@media (max-width: 560px) {
+  .row-actions {
+    min-width: 168px;
+  }
+}
