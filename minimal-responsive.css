@@ -117,6 +117,21 @@ textarea {
   transform: none;
 }
 
+.primary-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: min(100%, 760px);
+}
+
+.primary-actions .btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  text-align: center;
+  white-space: normal;
+}
+
 .btn-coral,
 .btn-income,
 .btn-mic {
@@ -363,8 +378,12 @@ td {
   .primary-actions,
   .history-actions {
     display: grid;
-    grid-template-columns: 1fr;
     width: 100%;
+  }
+
+  .primary-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
   }
 
   .tool-actions {
@@ -543,6 +562,13 @@ td {
     min-height: 58px;
     padding: 9px 5px;
     font-size: .72rem;
+    line-height: 1.2;
+  }
+
+  .primary-actions .btn {
+    min-height: 56px;
+    padding: 10px 7px;
+    font-size: .78rem;
     line-height: 1.2;
   }
 }
