@@ -123,6 +123,75 @@ textarea {
   box-shadow: none;
 }
 
+/* Paleta suave dos botões — mantém dimensões, posição e funcionamento. */
+.btn-coral {
+  background: #e8c6b9;
+  color: #63382d;
+}
+
+.btn-light {
+  background: #e4edf1;
+  color: #24485c;
+}
+
+.btn-mic {
+  background: #c6dedc;
+  color: #285754;
+}
+
+.btn-income {
+  background: #d2e3d7;
+  color: #315b43;
+}
+
+.btn-outline {
+  background: #f6f8f8;
+  border-color: #d7e0e3;
+  color: #31536a;
+}
+
+.btn-ghost {
+  color: #496575;
+}
+
+.btn-ghost.danger {
+  color: #98594e;
+}
+
+.icon-btn {
+  background: rgba(255, 255, 255, .12);
+  border-color: rgba(255, 255, 255, .42);
+}
+
+.segmented .active {
+  background: #e7eff2;
+  color: #24485c;
+}
+
+.month-tabs button.active {
+  background: #c9dcdf;
+  border-color: #c9dcdf;
+  color: #274c5d;
+}
+
+.row-actions button {
+  background: #e8f0f2;
+  border-color: #d5e1e4;
+  color: #31596b;
+}
+
+.row-actions .action-delete {
+  background: #f4e4e0;
+  border-color: #ead2cc;
+  color: #8d4d43;
+}
+
+.close,
+.category-row button {
+  background: #e9eff1;
+  color: #31536a;
+}
+
 .kpi.primary {
   background: var(--deep);
 }
@@ -217,6 +286,40 @@ td {
   --ink: #edf2f4;
   --muted: #b5c0c7;
   --line: #33414c;
+}
+
+.dark .btn-coral {
+  background: #e8c6b9;
+  color: #63382d;
+}
+
+.dark .btn-light,
+.dark .btn-outline {
+  background: #e4edf1;
+  border-color: #cbd9de;
+  color: #24485c;
+}
+
+.dark .btn-mic {
+  background: #c6dedc;
+  color: #285754;
+}
+
+.dark .btn-income {
+  background: #d2e3d7;
+  color: #315b43;
+}
+
+.dark .row-actions button {
+  background: #dce9ec;
+  border-color: #cadadd;
+  color: #31596b;
+}
+
+.dark .row-actions .action-delete {
+  background: #f0ddd8;
+  border-color: #e3c8c1;
+  color: #82463d;
 }
 
 @media (max-width: 850px) {
