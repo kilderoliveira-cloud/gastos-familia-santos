@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="income.css">
   <link rel="stylesheet" href="action-fixes.css">
-  <link rel="stylesheet" href="minimal-responsive.css?v=20261212-1">
+  <link rel="stylesheet" href="minimal-responsive.css?v=20261212-2">
 </head>
 <body>
   <header class="hero">
@@ -19,10 +19,8 @@
     </div>
     <div class="hero-copy"><p class="eyebrow">CONTROLE FINANCEIRO FAMILIAR</p><h1>Mais clareza para viver<br><em>cada dia em Santos.</em></h1><p>Despesas, orçamento e decisões em um só lugar.</p></div>
     <div class="primary-actions">
-      <button class="btn btn-coral" data-open="quickModal">＋ Lançamento rápido</button>
-      <button class="btn btn-light" data-open="fullModal">＋ Adicionar despesa completa</button>
-      <button class="btn btn-mic" id="audioBtn">🎙 Registrar por áudio</button>
       <button class="btn btn-income" data-open="incomeModal">＋ Adicionar receita</button>
+      <button class="btn btn-light" data-open="fullModal">＋ Adicionar despesa</button>
     </div>
   </header>
 
@@ -76,7 +74,7 @@
   <div class="modal" id="budgetModal" aria-hidden="true"><div class="modal-box large"><button class="close" data-close>×</button><span class="eyebrow blue">PLANEJAMENTO</span><h2>Definir orçamento</h2><form id="budgetForm"><div class="form-grid"><label>Orçamento de toda a estadia<input name="total" type="number" min="0" step="0.01"></label><label>Limite mensal padrão<input name="monthly" type="number" min="0" step="0.01"></label></div><h3>Limites por categoria</h3><div id="categoryLimits" class="limit-grid"></div><button class="btn btn-coral full" type="submit">Salvar limites</button></form><hr><div class="section-head"><h3>Gerenciar categorias</h3><button class="btn btn-outline" id="addCategory">＋ Nova categoria</button></div><div id="categoryManager"></div></div></div>
   <div class="modal" id="incomeModal" aria-hidden="true"><div class="modal-box"><button class="close" data-close>×</button><span class="eyebrow green">AJUDA DE CUSTO</span><h2 id="incomeTitle">Adicionar receita recebida</h2><p class="muted">Registre separadamente cada valor recebido durante a estadia.</p><form id="incomeForm"><input name="id" type="hidden"><div class="form-grid"><label>Data do recebimento<input name="date" type="date" required></label><label>Valor recebido (R$)<input name="value" type="number" min="0.01" step="0.01" required placeholder="0,00"></label></div><label>Tipo de receita<select name="type" required><option value="Adicional provisório">Adicional provisório</option><option value="Auxílio alimentação">Auxílio alimentação</option></select></label><label>Observação (opcional)<textarea name="notes" rows="3" placeholder="Ex.: Referente ao mês de fevereiro"></textarea></label><p class="form-error"></p><button class="btn btn-income full" type="submit">Salvar receita</button></form></div></div>
   <div class="toast" id="toast"></div>
-  <script src="app.js?v=20261211-2"></script>
+  <script src="app.js?v=20261212-1"></script>
   <script src="income.js"></script>
 </body>
 </html>
