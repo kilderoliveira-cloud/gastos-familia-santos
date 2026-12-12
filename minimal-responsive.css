@@ -192,7 +192,18 @@ textarea {
 
 .progress span,
 .bar {
-  background: var(--aqua);
+  background: linear-gradient(180deg, #6fa9c4 0%, #2f7197 100%);
+}
+
+.bar-value {
+  max-width: 100%;
+  color: var(--deep);
+  font-size: clamp(.72rem, 1.25vw, .92rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
 }
 
 .segmented,
@@ -373,6 +384,10 @@ td {
   .bar-col span,
   .bar-col small {
     font-size: .68rem;
+  }
+
+  .bar-col .bar-value {
+    font-size: clamp(.58rem, 2.8vw, .72rem);
   }
 
   .donut {
