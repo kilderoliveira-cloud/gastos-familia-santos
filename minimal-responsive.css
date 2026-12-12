@@ -6,7 +6,7 @@
   --sand: #f4f1eb;
   --cream: #f6f7f8;
   --coral: #b8573d;
-  --ink: #17212b;
+  --ink: #102a43;
   --muted: #66727d;
   --line: #dfe4e8;
   --white: #ffffff;
@@ -123,73 +123,63 @@ textarea {
   box-shadow: none;
 }
 
-/* Paleta suave dos botões — mantém dimensões, posição e funcionamento. */
-.btn-coral {
-  background: #e8c6b9;
-  color: #63382d;
-}
-
-.btn-light {
-  background: #e4edf1;
-  color: #24485c;
-}
-
-.btn-mic {
-  background: #c6dedc;
-  color: #285754;
-}
-
+/* Azul-claro uniforme — mantém dimensões, posição e funcionamento. */
+.btn-coral,
+.btn-light,
+.btn-mic,
 .btn-income {
-  background: #d2e3d7;
-  color: #315b43;
+  background: #d5e8f1;
+  border-color: #b9d3df;
+  color: var(--deep);
 }
 
-.btn-outline {
-  background: #f6f8f8;
-  border-color: #d7e0e3;
-  color: #31536a;
-}
-
-.btn-ghost {
-  color: #496575;
-}
-
+.btn-outline,
+.btn-ghost,
 .btn-ghost.danger {
-  color: #98594e;
+  background: #e8f2f6;
+  border-color: #c9dce5;
+  color: var(--deep);
 }
 
 .icon-btn {
-  background: rgba(255, 255, 255, .12);
-  border-color: rgba(255, 255, 255, .42);
+  background: rgba(213, 232, 241, .16);
+  border-color: rgba(213, 232, 241, .55);
 }
 
+.segmented button,
 .segmented .active {
-  background: #e7eff2;
-  color: #24485c;
+  background: #e8f2f6;
+  color: var(--deep);
 }
 
 .month-tabs button.active {
-  background: #c9dcdf;
-  border-color: #c9dcdf;
-  color: #274c5d;
+  background: #cde3ed;
+  border-color: #b5d1de;
+  color: var(--deep);
+}
+
+.month-tabs button {
+  background: #e8f2f6;
+  border-color: #c9dce5;
+  color: var(--deep);
 }
 
 .row-actions button {
-  background: #e8f0f2;
-  border-color: #d5e1e4;
-  color: #31596b;
+  background: #dcecf3;
+  border-color: #c2d9e3;
+  color: var(--deep);
 }
 
 .row-actions .action-delete {
-  background: #f4e4e0;
-  border-color: #ead2cc;
-  color: #8d4d43;
+  background: #e8f2f6;
+  border-color: #c9dce5;
+  color: var(--deep);
 }
 
 .close,
 .category-row button {
-  background: #e9eff1;
-  color: #31536a;
+  background: #dcecf3;
+  color: var(--deep);
 }
 
 .kpi.primary {
@@ -288,38 +278,28 @@ td {
   --line: #33414c;
 }
 
-.dark .btn-coral {
-  background: #e8c6b9;
-  color: #63382d;
-}
-
+.dark .btn-coral,
 .dark .btn-light,
-.dark .btn-outline {
-  background: #e4edf1;
-  border-color: #cbd9de;
-  color: #24485c;
-}
-
-.dark .btn-mic {
-  background: #c6dedc;
-  color: #285754;
-}
-
-.dark .btn-income {
-  background: #d2e3d7;
-  color: #315b43;
+.dark .btn-mic,
+.dark .btn-income,
+.dark .btn-outline,
+.dark .btn-ghost,
+.dark .btn-ghost.danger {
+  background: #d5e8f1;
+  border-color: #b9d3df;
+  color: var(--deep);
 }
 
 .dark .row-actions button {
-  background: #dce9ec;
-  border-color: #cadadd;
-  color: #31596b;
+  background: #dcecf3;
+  border-color: #c2d9e3;
+  color: var(--deep);
 }
 
 .dark .row-actions .action-delete {
-  background: #f0ddd8;
-  border-color: #e3c8c1;
-  color: #82463d;
+  background: #e8f2f6;
+  border-color: #c9dce5;
+  color: var(--deep);
 }
 
 @media (max-width: 850px) {
