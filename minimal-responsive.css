@@ -228,6 +228,21 @@ textarea {
   background: #f1f3f5;
 }
 
+.filters > label,
+.filters input,
+.filters select {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.filters input[type="date"] {
+  display: block;
+  inline-size: 100%;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
 .donut,
 .modal,
 .toast {
@@ -521,6 +536,11 @@ td {
   .form-grid,
   .limit-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .filters {
+    width: 100%;
+    min-width: 0;
   }
 
   footer {
