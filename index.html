@@ -28,7 +28,6 @@
     <section class="toolbar card">
       <div><span class="muted">VISUALIZAÇÃO</span><div class="segmented"><button class="active" data-range="all">Toda estadia</button><button data-range="month">Mês</button></div></div>
       <label>Mês selecionado<select id="monthSelect"></select></label>
-      <button class="btn btn-outline" id="filterToggle">☷ Filtros <span id="filterCount" class="badge hidden">0</span></button>
     </section>
 
     <section class="kpis" id="kpis"></section>
@@ -55,7 +54,7 @@
     <section class="months card"><div class="section-head"><div><span class="eyebrow blue">RESUMOS MENSAIS</span><h2>Janeiro a junho de 2027</h2></div></div><div class="month-tabs" id="monthTabs"></div><div id="monthSummary"></div></section>
 
     <section class="history card">
-      <div class="section-head"><div><span class="eyebrow blue">HISTÓRICO</span><h2>Despesas cadastradas</h2><p id="historyCount" class="muted"></p></div><div class="history-actions"><button class="btn btn-outline" id="exportBtn">↓ CSV / Excel</button><button class="btn btn-outline" id="pdfBtn">▣ Relatório PDF</button></div></div>
+      <div class="section-head"><div><span class="eyebrow blue">HISTÓRICO</span><h2>Despesas cadastradas</h2><p id="historyCount" class="muted"></p></div><div class="history-actions"><button class="btn btn-outline" id="filterToggle" aria-controls="filters" aria-expanded="false">☷ Filtros <span id="filterCount" class="badge hidden">0</span></button><button class="btn btn-outline" id="exportBtn">↓ CSV / Excel</button><button class="btn btn-outline" id="pdfBtn">▣ Relatório PDF</button></div></div>
       <div id="filters" class="filters hidden">
         <label>De<input type="date" id="filterStart"></label><label>Até<input type="date" id="filterEnd"></label><label>Categoria<select id="filterCategory"></select></label><label>Pagamento<select id="filterPayment"><option value="">Todos</option></select></label><label>Origem<select id="filterOrigin"><option value="">Todas</option><option value="Rápido">Rápido</option><option value="Completo">Completo</option><option value="Áudio">Áudio</option></select></label><label>Valor mín.<input type="number" id="filterMin" min="0" step="0.01"></label><label>Valor máx.<input type="number" id="filterMax" min="0" step="0.01"></label><label class="search">Pesquisar<input id="filterSearch" placeholder="Descrição..."></label><button class="btn btn-ghost" id="clearFilters">Limpar filtros</button>
       </div>
@@ -74,7 +73,7 @@
   <div class="modal" id="budgetModal" aria-hidden="true"><div class="modal-box large"><button class="close" data-close>×</button><span class="eyebrow blue">PLANEJAMENTO</span><h2>Definir orçamento</h2><form id="budgetForm"><div class="form-grid"><label>Orçamento de toda a estadia<input name="total" type="number" min="0" step="0.01"></label><label>Limite mensal padrão<input name="monthly" type="number" min="0" step="0.01"></label></div><h3>Limites por categoria</h3><div id="categoryLimits" class="limit-grid"></div><button class="btn btn-coral full" type="submit">Salvar limites</button></form><hr><div class="section-head"><h3>Gerenciar categorias</h3><button class="btn btn-outline" id="addCategory">＋ Nova categoria</button></div><div id="categoryManager"></div></div></div>
   <div class="modal" id="incomeModal" aria-hidden="true"><div class="modal-box"><button class="close" data-close>×</button><span class="eyebrow green">AJUDA DE CUSTO</span><h2 id="incomeTitle">Adicionar receita recebida</h2><p class="muted">Registre separadamente cada valor recebido durante a estadia.</p><form id="incomeForm"><input name="id" type="hidden"><div class="form-grid"><label>Data do recebimento<input name="date" type="date" required></label><label>Valor recebido (R$)<input name="value" type="number" min="0.01" step="0.01" required placeholder="0,00"></label></div><label>Tipo de receita<select name="type" required><option value="Adicional provisório">Adicional provisório</option><option value="Auxílio alimentação">Auxílio alimentação</option></select></label><label>Observação (opcional)<textarea name="notes" rows="3" placeholder="Ex.: Referente ao mês de fevereiro"></textarea></label><p class="form-error"></p><button class="btn btn-income full" type="submit">Salvar receita</button></form></div></div>
   <div class="toast" id="toast"></div>
-  <script src="app.js?v=20261212-1"></script>
+  <script src="app.js?v=20261212-2"></script>
   <script src="income.js"></script>
 </body>
 </html>
